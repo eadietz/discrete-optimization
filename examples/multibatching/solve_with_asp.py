@@ -88,11 +88,11 @@ def script():
         print("total costs Greedy : ", best_val, f"({best_val:.2e})")
         print(problem.satisfy(best_sol_))
 
-        time_limit_per_link = 5
+        time_limit_per_link = 10
         pack = PackingViaBinPacking(problem)
         pack.init_from_solution(best_sol_for_postpro)
         p = ParametersCp.default_cpsat()
-        #p.nb_process = 8
+        p.nb_process = 8
         res = pack.solve(
             bin_packing_solver=SubBrick(AspBinPackingSolver, {}), time_limit_per_link=time_limit_per_link
         )
